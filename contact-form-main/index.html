@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #0c7d69;
+            --light-green-bg: #e0f1e7;
+            --hover-green: #065f46;
+            --error-red: #d73c3c;
+            --grey-border: #87a3a6;
+            --white: #ffffff;
+            --font-family: 'Karla', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--light-green-bg);
+            font-family: var(--font-family);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #2b2b2b;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 24px;
+        }
+
+        label {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #2b2b2b;
+            font-weight: 400;
+        }
+
+        .required {
+            color: var(--primary-green);
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            padding: 12px 16px;
+            border: 1px solid var(--grey-border);
+            border-radius: 8px;
+            font-size: 18px;
+            font-family: var(--font-family);
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        textarea:hover,
+        .radio-option:hover {
+            border-color: var(--primary-green);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 2px rgba(12, 125, 105, 0.2); 
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .radio-option {
+            flex: 1;
+            border: 1px solid var(--grey-border);
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+
+        .radio-option input[type="radio"] {
+            accent-color: var(--primary-green);
+            transform: scale(1.2);
+        }
+
+        .radio-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .radio-option.selected {
+            background-color: #e0f1e7;
+            border-color: var(--primary-green);
+        }
+
+   
+        .checkbox-group {
+            margin-bottom: 30px;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--primary-green);
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper label {
+            margin-bottom: 0;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--hover-green);
+        }
+
+     
+        .error-msg {
+            color: var(--error-red);
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .form-group.error input[type="text"],
+        .form-group.error input[type="email"],
+        .form-group.error textarea,
+        .form-group.error .radio-option {
+            border-color: var(--error-red);
+        }
+
+        .form-group.error .error-msg {
+            display: block; 
+        }
+
+       
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <form id="contactForm" novalidate>
+            <h1>Contact Us</h1>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName">
+                    <span class="error-msg">This field is required</span>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName">
+                    <span class="error-msg">This field is required</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email">
+                <span class="error-msg">Please enter a valid email address</span>
+            </div>
+
+            <div class="form-group">
+                <label>Query Type <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="general" name="queryType" value="general">
+                        <label for="general">General Enquiry</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="support" name="queryType" value="support">
+                        <label for="support">Support Request</label>
+                    </div>
+                </div>
+                <span class="error-msg">Please select a query type</span>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea id="message" name="message" rows="4"></textarea>
+                <span class="error-msg">This field is required</span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="consent" name="consent">
+                    <label for="consent">I consent to being contacted by the team <span class="required">*</span></label>
+                </div>
+                <span class="error-msg">To submit this form, please consent to being contacted</span>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const radioOptions = document.querySelectorAll('.radio-option');
+
+            radioOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    radioOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    option.querySelector('input[type="radio"]').checked = true;
+                });
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                
+                document.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
+
+           
+                const checkRequired = (id) => {
+                    const input = document.getElementById(id);
+                    if (input.value.trim() === '') {
+                        input.closest('.form-group').classList.add('error');
+                        isValid = false;
+                    }
+                };
+
+
+                checkRequired('firstName');
+                checkRequired('lastName');
+                checkRequired('message');
+
+
+                const queryType = document.querySelector('input[name="queryType"]:checked');
+                const radioFormGroup = document.querySelector('.radio-group').closest('.form-group');
+                if (!queryType) {
+                    radioFormGroup.classList.add('error');
+                    isValid = false;
+                }
+                const consent = document.getElementById('consent');
+                if (!consent.checked) {
+                    consent.closest('.form-group').classList.add('error');
+                    isValid = false;
+                }
+
+              
+                if (isValid) {
+                    alert("Message Sent! Thanks for completing the form.");
+                    form.reset();
+                    radioOptions.forEach(opt => opt.classList.remove('selected'));
+                }
+            });
+
+            document.querySelectorAll('input:not([type="radio"]), textarea, input[type="checkbox"]').forEach(input => {
+                input.addEventListener('input', () => {
+                    const formGroup = input.closest('.form-group');
+                    if(formGroup) formGroup.classList.remove('error');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
